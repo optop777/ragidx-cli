@@ -81,3 +81,7 @@ class CliTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             missing = Path(tmp) / "nope.db"
             self.assertEqual(main(["query", "dns", "--db", str(missing)]), 2)
+
+    def test_zero_top_k_is_rejected(self):
+        with self.assertRaises(SystemExit):
+            main(["query", "dns", "--top-k", "0"])
